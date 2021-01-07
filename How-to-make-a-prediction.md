@@ -74,6 +74,8 @@ If preferred, the options listed above are also supported as command line argume
 | `--homology-graph` | manually provide a homology graph file, avoiding its computation | `compute` |
 | `--goa-clamp` | provide a set of ground truth functional associations, these associations will be clamped (set to `1`) into the diffusion seed. The format of this file is: `PROTEIN_ID<tab>GO_ID` | `compute` |
 
-### Expexted output
+### Expexted output and runtime
 
 Several files will be written to the output folder configured at installation. A directory named with the `--alias` will be created and output files will be written into it. 
+
+For a complete run (which includes the pairwise alignment of the provided proteome against the entire STRING database), the total runtime will take between 5 and 10 hours on a computer with 12 cores. If InterPro and HMMER output files are provided, these steps will be skipped, saving around 1 to 2 hours of runtime. The sequence alignment is cached by default, if results need to be regenerated, the runtime will take around 2 hours. The memory requirements vary greatly depending on the number of proteins on the input FASTA file, and the number of interactions that are transferred to the combined network. For bacteria up to 4000 proteins, 64GB of RAM should be enough. 
