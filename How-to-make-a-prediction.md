@@ -73,3 +73,7 @@ If preferred, the options listed above are also supported as command line argume
 | `--combined-graph` | manually provide a combined graph to avoid its construction (overwrites `--graph-collection`) | `compute` |
 | `--homology-graph` | manually provide a homology graph file, avoiding its computation | `compute` |
 | `--goa-clamp` | provide a set of ground truth functional associations, these associations will be clamped (set to `1`) into the diffusion seed. The format of this file is: `PROTEIN_ID<tab>GO_ID` | `compute` |
+
+### Expexted output
+
+Several files will be written to the output folder configured at installation. A directory named with the `--alias` will be created and output files will be written into it. 
