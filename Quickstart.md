@@ -24,11 +24,13 @@ and follow the installer instructions.
 
 ### Running your first prediction
 
-####Required downloads
+#### Required downloads
 
 You will need to download the Gene Ontology [go.obo](http://purl.obolibrary.org/obo/go.obo) file.
 
 For this guide, let's assumed that you have downloaded a FASTA file (If you don't know where to get one, you can download the Suppplementary Data from [our website](https://paccanarolab.org/s2f/)). Let the name of the FASTA file be `target.fasta`
+
+#### Making your first prediction
 
 The simplest way to make a prediciton is to run the following command
 
