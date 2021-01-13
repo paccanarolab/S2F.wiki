@@ -1,8 +1,15 @@
-## Quickstart
+This step-by-step guide is intended to get you started with S2F. We will go through installing S2F, and making your first prediction. 
 
-This step-by-step guide is intended to get you started with S2F in a couple of minutes. We will go through installing S2F, and making your first prediction.
+## Requirements
 
-### Install the requirements
+You need to make sure that your computer meets the [requirements](Requirements), and you either download and clone this repository using `git`. Let's start by cloning this repository and moving into it to install S2F.
+
+```bash 
+git clone https://github.com/paccanarolab/S2F
+cd S2F
+```
+
+## Install the requirements
 
 S2F depends on some standard Python libraries, you can install all of them by running
 
@@ -10,9 +17,7 @@ S2F depends on some standard Python libraries, you can install all of them by ru
 pip install -r requirements.txt
 ``` 
 
-Before proceeding, make sure thar you have all the [external requirements](https://github.com/paccanarolab/S2F#requirements) installed in your computer.
-
-### Installation
+## Install S2F
 
 S2F comes with an interactive command line installer, simply run
 
@@ -20,17 +25,18 @@ S2F comes with an interactive command line installer, simply run
 python S2F.py install
 ```
 
-and follow the installer instructions. 
+and follow the installer instructions. This will download all of the required databases and will save a configuration file with all the options you've chosen. You can modify this configuration file later if you decide to, say, move the location of the databases to a different drive. ***Important:** this will download a copy of the STRING database, which has a considerable size, the installation might take several hours, or even days, depending on the speed of your internet connection.*
 
-### Running your first prediction
 
-#### Required downloads
+## Running your first prediction
+
+### Required downloads
 
 You will need to download the Gene Ontology [go.obo](http://purl.obolibrary.org/obo/go.obo) file.
 
-For this guide, let's assumed that you have downloaded a FASTA file (If you don't know where to get one, you can download the Suppplementary Data from [our website](https://paccanarolab.org/s2f/)). Let the name of the FASTA file be `target.fasta`
+For this guide, let's assume that you have downloaded a FASTA file (If you don't know where to get one, you can download the Suppplementary Data from [our website](https://paccanarolab.org/s2f/)). Let the name of the FASTA file be `target.fasta`
 
-#### Making your first prediction
+### Making your first prediction
 
 The simplest way to make a prediciton is to run the following command
 
@@ -38,4 +44,9 @@ The simplest way to make a prediciton is to run the following command
 python S2F.py predict --alias myTarget --fasta target.fasta --obo go.obo
 ```
 
-The process will then begin, and you will be able to find the results on S2F's installation directory. 
+The process will then begin, and you will be able to find the results on S2F's installation directory. Several messages will appear in the terminal while S2F is running to update you on the current step of the pipeline. For a complete run (which includes the pairwise alignment of the provided proteome against the entire STRING database), the total runtime will take between 5 and 10 hours on a computer with 12 cores. S2F will save intermediate results and will maintain a cache of the aligned sequences for subsequent runs, reducing the runtime significantly.
+
+Let the configured output directory be `~/S2F-installation/output`. For the prediction command used above, the prediction file will be located at `~/S2F-installation/output/myTarget/prediction.df`. This is a tab separated text file, with the following columns:
+* Protein ID (matches the IDs in the FASTA file used as input)
+* GO term ID (from the provided `go.obo` file)
+* Score 
