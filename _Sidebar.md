@@ -1,6 +1,12 @@
+# Getting started
+
 [Quickstart](Quickstart)
 
+[Requirements](Requirements)
+
 [Installation Instructions](Installation-Instructions)
+
+# Common use cases
 
 [How to make a prediction](How-to-make-a-prediction)
 
