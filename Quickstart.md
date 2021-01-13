@@ -2,7 +2,13 @@ This step-by-step guide is intended to get you started with S2F. We will go thro
 
 ## Requirements
 
-You need to make sure that your computer meets the [requirements](Requirements), and you either download and clone this repository using `git`. Let's start by cloning this repository and moving into it to install S2F.
+You need to make sure that your computer meets the [requirements](Requirements), and you either download and clone this repository using `git`. **Important:** If you want to use the installer with the provided configuration file, please make sure that the binaries of the requirements are included in your `PATH`, these binaries are:
+* `iprscan`
+* `phmmer`
+* `blastp`
+* `makeblastdb`
+
+Let's start by cloning this repository and moving into it to install S2F. 
 
 ```bash 
 git clone https://github.com/paccanarolab/S2F
@@ -22,10 +28,10 @@ pip install -r requirements.txt
 S2F comes with an interactive command line installer, simply run
 
 ```bash
-python S2F.py install
+python S2F.py install --config-file s2f.conf
 ```
 
-and follow the installer instructions. This will download all of the required databases and will save a configuration file with all the options you've chosen. You can modify this configuration file later if you decide to, say, move the location of the databases to a different drive. ***Important:** this will download a copy of the STRING database, which has a considerable size, the installation might take several hours, or even days, depending on the speed of your internet connection.*
+This will download all of the required databases and will save a configuration file with all the options you've chosen. You can modify this configuration file later if you decide to, say, move the location of the databases to a different drive. ***Important:** this will download a copy of the STRING, GOA, and SwissProt databases, which have a considerable size, the installation might take several hours, or even days, depending on the speed of your internet connection.*
 
 
 ## Running your first prediction
@@ -41,7 +47,7 @@ For this guide, let's assume that you have downloaded a FASTA file (If you don't
 The simplest way to make a prediciton is to run the following command
 
 ```bash
-python S2F.py predict --alias myTarget --fasta target.fasta --obo go.obo
+python S2F.py predict --config-file s2f.conf --alias myTarget --fasta target.fasta --obo go.obo
 ```
 
 The process will then begin, and you will be able to find the results on S2F's installation directory. Several messages will appear in the terminal while S2F is running to update you on the current step of the pipeline. For a complete run (which includes the pairwise alignment of the provided proteome against the entire STRING database), the total runtime will take between 5 and 10 hours on a computer with 12 cores. S2F will save intermediate results and will maintain a cache of the aligned sequences for subsequent runs, reducing the runtime significantly.
