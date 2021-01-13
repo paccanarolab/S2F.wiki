@@ -1,7 +1,7 @@
 A one-command solution is available to setup the entire environment for S2F (this will download HUNDREDS of GB of datasets, please look below to [configure the installer](#configure-the-installation-script) according to your needs, or the [command line options](#installer-options)). 
 You may simply run:
 ```bash
-python S2F.py install
+python S2F.py install --config-file s2f.conf
 ```
 You will be asked to confirm the configured options of the installation script. If you're happy and reply with `y`, the installer will download and process the required databases. This, however, assumes that all requirements listed above are met. 
 
