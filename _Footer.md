@@ -1,1 +1,1 @@
-Something’s not working for you? Do you think you found an error? Do you want to contribute to the development of S2F? [contact us!](mailto:mateo.torres@fgv.br)
+Something’s not working for you? Do you think you found an error? Do you want to contribute to the development of S2F? [contact us!](mailto:mateo.torres@fgv.br?subject=I have some questions re. S2F)
